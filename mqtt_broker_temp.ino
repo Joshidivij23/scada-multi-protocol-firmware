@@ -10,8 +10,8 @@ const char* password = "passwordhere";
 //mqtt broker details
 const char* mqtt_server = "broker.hivemq.com";
 const int mqtt_port = 1883;
-const char* mqtt_user = "hivemq.webclient.1679551764646";
-const char* mqtt_password = ".X9DO1#puR08Kg>akS%r";
+const char* mqtt_user = "your_MQTT_USERNAME";
+const char* mqtt_password = "your_MQTT_PASSWORD";
 
 //mqtt topic to publish data to
 const char* topic = "temp";
