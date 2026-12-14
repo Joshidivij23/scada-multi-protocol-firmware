@@ -3,7 +3,7 @@
 Firmware written during an embedded systems internship at Tata Elxsi for a Phase 1 bench prototype of a SCADA
 (Supervisory Control and Data Acquisition) system, aimed at oil & gas field monitoring.
 
-An **Adafruit Grand Central M4 Express** (silkscreen: "Metro M4 Grand Central"; ATSAMD51, 120 MHz Arm Cortex-M4) reads field signals, and an **ESP32**
+An **Adafruit Grand Central M4 Express** (silkscreen: "Metro M4 Grand Central"; ATSAMD51P20, 120 MHz Arm Cortex-M4) reads field signals, and an **ESP32**
 handles connectivity: Wi-Fi, BLE, MQTT and a local web control panel.
 
 **14** sketches · **2** boards · **5** protocols exercised (I2C, UART, Wi-Fi, BLE, MQTT)
@@ -27,6 +27,7 @@ flowchart LR
     NET["Wi-Fi · BLE · MQTT · web panel<br/>(standalone sketches)"]
   end
   P -->|digital input D2| M4F
+  PC["PC serial console<br/>(CLI test commands)"] -->|USB serial| M4F
   M4F -->|"data pulse (GPIO)"| EF
   M4F -.->|"serial handshake (see note)"| EF
   NET -->|MQTT| BROKER["Public MQTT broker<br/>broker.hivemq.com"]
@@ -89,7 +90,9 @@ All Wi-Fi and MQTT credentials are placeholders (`ssidhere`, `passwordhere`, `yo
 This is bench-prototype code, not production firmware.
 
 - **Serial vs UART pins.** The Grand Central sketches use `Serial`, which on SAMD51 boards is the USB port, not the
-  TX/RX pins. For a board-to-board UART link over wires it would need `Serial1`.
+  TX/RX pins. That suits the main pair, where test commands are typed into a serial console (CLI) on a PC and the
+  board-to-board link is a single GPIO line. The echo handshake in `code_for_adafruitm4.ino` would need `Serial1` to
+  run over wires between the boards.
 - **I2C pair is one-sided.** `adafruit_p_high.ino` is the I2C master; the matching ESP32 I2C slave sketch is not in this
   repo.
 - **Blocking waits.** The serial handshakes wait forever for a reply, with no timeout or retry.
