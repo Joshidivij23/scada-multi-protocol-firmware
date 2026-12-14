@@ -1,6 +1,7 @@
 #include <BLEDevice.h>
 #include <BLEUtils.h>
 #include <BLEServer.h>
+#include <BLE2902.h> // needed for the BLE2902 descriptor used below
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
 #include <Adafruit_MPU9250.h>
